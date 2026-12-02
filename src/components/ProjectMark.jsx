@@ -12,6 +12,18 @@ const marks = {
     // TheaterMax's own logo mark: a gold star.
     svg: <path d="M16 4.5l3.4 7.1 7.8 1-5.7 5.4 1.4 7.7L16 22l-6.9 3.7 1.4-7.7-5.7-5.4 7.8-1z" fill="currentColor" />,
   },
+  "traitors-draft": {
+    tone: "traitors",
+    // A gold dagger over the round table.
+    svg: (
+      <>
+        <ellipse cx="16" cy="24" rx="11" ry="3.4" {...stroke} />
+        <path d="M16 3l2 14h-4z" fill="currentColor" />
+        <path d="M11 17h10" {...stroke} />
+        <path d="M16 18v4" {...stroke} />
+      </>
+    ),
+  },
   greenroom: {
     tone: "greenroom",
     // greenroom's own logo idea: a ticket with a spark and a perforated stub.
@@ -23,7 +35,7 @@ const marks = {
       </>
     ),
   },
-  "ar-rehearsal": {
+  "understudy": {
     tone: "xr",
     // A headset with a gold mark on the stage floor in view.
     svg: (

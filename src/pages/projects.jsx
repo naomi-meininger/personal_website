@@ -123,8 +123,8 @@ function CurrentCarousel({ onShow }) {
               <p className="deck-text">{c.text}</p>
               <div className="actions">
                 {c.isPublic
-                  ? <a className="button deck-button" href={c.href} target="_blank" rel="noopener" tabIndex={i === index ? 0 : -1}>Open {c.title}</a>
-                  : <span className="deck-soon">Demo link coming soon</span>}
+                  ? <a className="button deck-button" href={c.href} target="_blank" rel="noopener" tabIndex={i === index ? 0 : -1}>{c.linkLabel ?? `Open ${c.title}`}</a>
+                  : <span className="deck-soon">{c.privateNote ?? "Demo link coming soon"}</span>}
                 <a className="text-link deck-link" href={`#${c.id}`} tabIndex={i === index ? 0 : -1}
                   onClick={(e) => { e.preventDefault(); onShow(c.id); }}>Read more in {sectionName(c.id)}</a>
               </div>

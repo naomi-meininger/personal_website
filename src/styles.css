@@ -526,6 +526,7 @@ main { display: block; }
 .mark-ecotein { background: var(--eco-blue); border-color: var(--eco-blue); }
 .mark-greenroom { background: linear-gradient(135deg, #9a1d30, #4a0b15); color: #e3c27a; border-color: #6d1a29; }
 .mark-greenroom .mark-accent { fill: #7a1626; }
+.mark-traitors { background: linear-gradient(135deg, #5e0814, #2a060c); color: #e8c47a; border-color: #5e0814; }
 .mark-xr { background: #1a1440; color: #c9c2ff; border-color: #1a1440; }
 .mark-xr .mark-accent { fill: #c9962b; }
 .mark-ecotein .mark-fish { width: 46px; }
