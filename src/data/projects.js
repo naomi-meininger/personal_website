@@ -30,7 +30,7 @@ export const projects = [
     group: "usc",
     title: "Understudy",
     short: "An AR rehearsal partner: rehearse a show's real blocking on a virtual stage with a hologram scene partner.",
-    skills: ["Spline", "XR prototyping", "UX/UI design for XR", "Prototyping"],
+    skills: ["Spline", "XR prototyping", "UX/UI design for XR", "Prototyping", "Canva"],
     meta: ["Fall 2026", "Final project, IDSN 538: Extended Reality Technologies", "With Yasmin Aref", "Spline"],
     topics: ["Product", "XR"],
     body: [
@@ -102,7 +102,7 @@ export const projects = [
     group: "usc",
     title: "Ecotein",
     short: "A startup pitch for protein powder made from plastic waste. I presented the financials.",
-    skills: ["Market sizing", "Competitive analysis", "Financial modeling", "Figma"],
+    skills: ["Market sizing", "Competitive analysis", "Financial modeling", "Figma", "Canva"],
     meta: ["Fall 2026", "IDSN 599: Product Management for Challenge-Based Innovation", "Team of five"],
     topics: ["Product"],
     body: [
