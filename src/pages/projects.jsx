@@ -17,40 +17,62 @@ function TerminalLine({ kind, text }) {
   );
 }
 
-function Project({ project }) {
+// Each project is a compact row (like the Ecotein case study) that opens to show the full entry.
+function Project({ project, open, onToggle }) {
+  const bodyId = `${project.id}-details`;
   return (
-    <article className="entry reveal" id={project.id}>
-      <div className="entry-meta">
-        <ProjectMark id={project.id} />
-        {project.meta.map((line) => <p key={line}>{line}</p>)}
-      </div>
-      <div>
-        <h3>{project.title}</h3>
-        {project.body.map((para) => <p key={para.slice(0, 24)}>{para}</p>)}
+    <article className={`entry project-row reveal${open ? " is-open" : ""}`} id={project.id}>
+      <h3 className="project-row-heading">
+        <button type="button" className="project-summary" aria-expanded={open} aria-controls={bodyId} onClick={onToggle}>
+          <ProjectMark id={project.id} />
+          <span className="project-summary-text">
+            <span className="project-summary-kicker">
+              {project.meta[0]}
+              {project.meta[1] && <span className="kicker-more"> · {project.meta[1]}</span>}
+            </span>
+            <span className="project-summary-title">{project.title}</span>
+            <span className="project-summary-desc">{project.short ?? project.body[0]}</span>
+          </span>
+          <span className="project-summary-action">
+            <span className="chev" aria-hidden="true"></span>
+            <span className="project-summary-word">{open ? "Hide" : "Open"}</span>
+          </span>
+        </button>
+      </h3>
+      <div id={bodyId} className="project-details" hidden={!open}>
+        <div>
+          {project.meta.length > 1 && (
+            <p className={`project-more-meta${project.meta.length > 2 ? "" : " mobile-only"}`}>
+              <span className="meta-second">{project.meta[1]}{project.meta.length > 2 ? " · " : ""}</span>
+              {project.meta.slice(2).join(" · ")}
+            </p>
+          )}
+          {project.body.map((para) => <p key={para.slice(0, 24)}>{para}</p>)}
 
-        {project.terminal && (
-          <div className="terminal" role="img" aria-label={project.terminal.label}>
-            {project.terminal.lines.map((line, i) => <TerminalLine key={i} {...line} />)}
-          </div>
-        )}
+          {project.terminal && (
+            <div className="terminal" role="img" aria-label={project.terminal.label}>
+              {project.terminal.lines.map((line, i) => <TerminalLine key={i} {...line} />)}
+            </div>
+          )}
 
-        {project.figure && (
-          <figure className="figure">
-            <img src={project.figure.src} alt={project.figure.alt} width={project.figure.width} height={project.figure.height} loading="lazy" />
-            <figcaption>{project.figure.caption}</figcaption>
-          </figure>
-        )}
+          {project.figure && (
+            <figure className="figure">
+              <img src={project.figure.src} alt={project.figure.alt} width={project.figure.width} height={project.figure.height} loading="lazy" />
+              <figcaption>{project.figure.caption}</figcaption>
+            </figure>
+          )}
 
-        <SkillTags skills={project.skills} />
+          <SkillTags skills={project.skills} />
 
-        {(project.links.length > 0 || project.status) && (
-          <div className="entry-links">
-            {project.links.map((link) => link.internal
-              ? <a key={link.href} className="text-link" href={link.href}>{link.label}</a>
-              : <ExternalLink key={link.href} href={link.href}>{link.label}</ExternalLink>)}
-            {project.status && <span className="status">{project.status}</span>}
-          </div>
-        )}
+          {(project.links.length > 0 || project.status) && (
+            <div className="entry-links">
+              {project.links.map((link) => link.internal
+                ? <a key={link.href} className="text-link" href={link.href}>{link.label}</a>
+                : <ExternalLink key={link.href} href={link.href}>{link.label}</ExternalLink>)}
+              {project.status && <span className="status">{project.status}</span>}
+            </div>
+          )}
+        </div>
       </div>
     </article>
   );
@@ -145,13 +167,38 @@ function CurrentCarousel({ onShow }) {
   );
 }
 
+const hashId = () => decodeURIComponent(window.location.hash.slice(1));
+
 function Projects() {
   const [topic, setTopic] = useState("All");
   const shown = topic === "All" ? projects : projects.filter((p) => p.topics.includes(topic));
+  // Which project rows are open. A link to a project (projects.html#theatermax) opens it.
+  const [openIds, setOpenIds] = useState(() => new Set(projects.some((p) => p.id === hashId()) ? [hashId()] : []));
+  const toggle = (id) => setOpenIds((prev) => {
+    const next = new Set(prev);
+    next.has(id) ? next.delete(id) : next.add(id);
+    return next;
+  });
+  const allOpen = shown.every((p) => openIds.has(p.id));
+  const setAll = (value) => setOpenIds(value ? new Set(projects.map((p) => p.id)) : new Set());
+
+  useEffect(() => {
+    const onHash = () => {
+      const id = hashId();
+      if (!projects.some((p) => p.id === id)) return;
+      setTopic("All");
+      setOpenIds((prev) => new Set(prev).add(id));
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
+    };
+    if (projects.some((p) => p.id === hashId())) requestAnimationFrame(() => document.getElementById(hashId())?.scrollIntoView({ block: "start" }));
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
 
   // Jump to a project's entry, clearing any filter that would hide it.
   const showProject = (id) => {
     setTopic("All");
+    setOpenIds((prev) => new Set(prev).add(id));
     requestAnimationFrame(() => {
       const el = document.getElementById(id);
       if (!el) return;
@@ -179,6 +226,9 @@ function Projects() {
               </button>
             );
           })}
+          <button type="button" className="expand-all" onClick={() => setAll(!allOpen)}>
+            {allOpen ? "Collapse all" : "Expand all"}
+          </button>
         </div>
       </div>
 
@@ -193,7 +243,7 @@ function Projects() {
                   <GroupTitle group={g} />
                   <p>{g.detail}</p>
                 </div>
-                {items.map((project) => <Project key={project.title} project={project} />)}
+                {items.map((project) => <Project key={project.id} project={project} open={openIds.has(project.id)} onToggle={() => toggle(project.id)} />)}
               </div>
             </section>
           );

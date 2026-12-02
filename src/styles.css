@@ -1493,3 +1493,44 @@ html.reveal-ready .poster.reveal:not(.in) {
 /* "Find my theater diary" note under the show game */
 .diary-note { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 0; padding: 14px 16px; border: 1.5px dashed var(--line); border-radius: 12px; max-width: 640px; }
 .diary-icon { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--brass); color: #16130f; font-size: 0.95rem; }
+
+/* ---------- Projects: collapsible rows ---------- */
+.entry.project-row { display: block; padding: 0; border-top: 1px solid var(--line); }
+.project-row-heading { margin: 0; font: inherit; }
+.project-summary {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px;
+  width: 100%; text-align: left; font: inherit; color: var(--ink);
+  background: none; border: 0; padding: 18px 8px 18px 0; cursor: pointer;
+}
+.project-summary .project-mark { width: 64px; height: 64px; margin: 0; }
+.project-summary-text { display: grid; gap: 2px; }
+.project-summary-kicker { color: var(--muted); font-style: italic; font-size: 0.95rem; }
+.project-summary-title { font-family: var(--display); font-weight: 700; font-size: 1.7rem; line-height: 1.1; }
+.project-summary-desc { color: var(--muted); font-size: 1rem; }
+.project-summary-action { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
+.project-summary .chev { background: var(--velvet); }
+.project-summary:hover .project-summary-title { color: var(--velvet); }
+.project-summary:focus-visible { outline: 2px solid var(--velvet); outline-offset: 2px; border-radius: 6px; }
+.project-row.is-open .project-summary .chev { transform: rotate(90deg); }
+.project-details:not([hidden]) { padding: 0 0 40px 82px; }
+.meta-second { display: none; }
+.project-more-meta.mobile-only { display: none; }
+.project-more-meta { color: var(--muted); font-style: italic; margin-top: 0; }
+.expand-all {
+  margin-left: auto; background: none; border: 0; padding: 6px 4px; font: inherit; font-size: 0.95rem;
+  color: var(--ink); text-decoration: underline; text-decoration-color: var(--velvet); text-underline-offset: 4px; cursor: pointer;
+}
+.expand-all:hover { color: var(--velvet); }
+@media (max-width: 600px) {
+  .project-details:not([hidden]) { padding-left: 0; }
+  .kicker-more { display: none; }
+  .meta-second { display: inline; }
+  .project-more-meta.mobile-only { display: block; }
+}
+@media (max-width: 600px) {
+  .project-summary { gap: 12px; }
+  .project-summary-word { display: none; }
+  .project-summary .project-mark { width: 48px; height: 48px; }
+  .project-summary .project-mark svg { width: 26px; height: 26px; }
+  .project-summary-title { font-size: 1.35rem; }
+}
