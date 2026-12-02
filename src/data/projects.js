@@ -21,23 +21,6 @@ export const current = [
     text: "A fantasy draft league for The Traitors Season 5: friends join, snake-draft the 23 players live around the round table, and standings update for everyone as the commissioner logs each episode.",
     privateNote: "Private to my league",
   },
-  {
-    id: "greenroom",
-    title: "greenroom",
-    kicker: "Final project · IDSN 599: Product Management",
-    text: "Booking and venue intelligence for independent booking agents: every hold, offer and contract on a tour in one place, with venues ranked by fan demand and the cost of each show priced before you commit.",
-    href: "https://naomi-meininger.github.io/greenroom-demo/",
-    isPublic: true,
-  },
-  {
-    id: "understudy",
-    title: "Understudy",
-    kicker: "Final project · IDSN 538: Extended Reality",
-    text: "An AR rehearsal partner for understudies and swings: rehearse a show's real blocking on a virtual stage with a hologram scene partner, before the put-in.",
-    href: "https://my.spline.design/mixamokatespecsgenericmrheadsetsittingstandingoptimize-GKu2mqqmZARtfAenFhdhfkTM/",
-    linkLabel: "Open the Spline demo",
-    isPublic: true,
-  },
 ];
 
 export const projects = [
@@ -99,7 +82,10 @@ export const projects = [
       "A startup pitch for booking and venue intelligence for independent booking agents, who juggle holds, offers and contracts across as many as five disconnected tools. greenroom puts every step of a booking in one place: plan the route by fan demand, hold the date, price crew, gear and travel before saying yes, manage the contract, and learn from ticket pace and merch after the show.",
       "We built it from a problem statement, a customer persona and a design brief, then sized the market ($1.1B total, $6.43M reachable in our first three years), mapped the competition, set two-sided pricing ($75 a month per booker team, $39 per artist), and modeled a $1.8M seed round that turns profitable in 2028. The live demo walks a booking agent through a tour with sample data.",
     ],
-    links: [{ label: "Try the live demo", href: "https://naomi-meininger.github.io/greenroom-demo/" }],
+    links: [
+      { label: "Try the live demo", href: "https://naomi-meininger.github.io/greenroom-demo/" },
+      { label: "Read the presentation (PDF)", href: "greenroom-deck.pdf" },
+    ],
   },
   {
     id: "ecotein",
