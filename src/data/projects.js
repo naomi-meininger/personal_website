@@ -38,6 +38,7 @@ export const projects = [
       "Understudy is an AR rehearsal partner built in Spline, in first- and third-person views. Glowing gold marks show where to stand and when, a hologram scene partner says her line and holds the scene until you answer (or feeds you the line if you're stuck), a quick-change clock gives a five-second warning and fifteen seconds to change, and colliders warn CAREFUL and OUT OF BOUNDS at the edge of the play area.",
     ],
     links: [
+      { label: "Read the case study", href: "masters.html#understudy", internal: true },
       { label: "Open the Spline demo", href: "https://my.spline.design/mixamokatespecsgenericmrheadsetsittingstandingoptimize-GKu2mqqmZARtfAenFhdhfkTM/" },
       { label: "Read the presentation (PDF)", href: "understudy-deck.pdf" },
     ],
@@ -91,6 +92,7 @@ export const projects = [
       "We built it from a problem statement, a customer persona and a design brief, then sized the market ($1.1B total, $6.43M reachable in our first three years), mapped the competition, set two-sided pricing ($75 a month per booker team, $39 per artist), and modeled a $1.8M seed round that turns profitable in 2028. The live demo walks a booking agent through a tour with sample data.",
     ],
     links: [
+      { label: "Read the case study", href: "masters.html#greenroom", internal: true },
       { label: "Try the live demo", href: "https://naomi-meininger.github.io/greenroom-demo/" },
       { label: "Read the presentation (PDF)", href: "greenroom-deck.pdf" },
     ],

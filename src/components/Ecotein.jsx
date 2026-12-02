@@ -326,7 +326,7 @@ function UseOfFunds() {
 }
 
 // Section ids inside the case study; a link to any of them (e.g. masters.html#financials) opens it.
-const innerIds = ["my-role", "value", "product", "go-to-market", "market", "competition", "impact", "financials", "insights", "process", "team"];
+const innerIds = ["ecotein", "my-role", "value", "product", "go-to-market", "market", "competition", "impact", "financials", "insights", "process", "team"];
 const hashOpens = () => innerIds.includes(decodeURIComponent(window.location.hash.slice(1)));
 
 export default function Ecotein() {
@@ -355,7 +355,7 @@ export default function Ecotein() {
 
   return (
     <div className={`eco-frame-wrap${open ? " is-open" : ""}`}>
-    <article className={`ecotein${open ? " is-open" : ""}`} aria-label="Ecotein, the IDSN 599 semester project">
+    <article id="ecotein" className={`ecotein${open ? " is-open" : ""}`} aria-label="Ecotein, the IDSN 599 semester project">
       <button
         ref={toggleRef}
         type="button"

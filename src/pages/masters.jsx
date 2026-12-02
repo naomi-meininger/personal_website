@@ -3,13 +3,16 @@ import { projects } from "../data/projects.js";
 import ProjectMark from "../components/ProjectMark.jsx";
 import Layout, { ExternalLink } from "../components/Layout.jsx";
 import Ecotein from "../components/Ecotein.jsx";
+import Greenroom from "../components/Greenroom.jsx";
+import Understudy from "../components/Understudy.jsx";
 import { program, courses, termNotes } from "../data/masters.js";
 
 // Full project write-ups a class can point to with `caseStudy`.
-const caseStudies = { ecotein: Ecotein };
+const caseStudies = { ecotein: Ecotein, greenroom: Greenroom, understudy: Understudy };
 
 function Course({ course }) {
-  const CaseStudy = course.caseStudy ? caseStudies[course.caseStudy] : null;
+  // `caseStudy` can be one id or a list of ids, shown in order.
+  const studies = [course.caseStudy ?? []].flat().map((id) => caseStudies[id]).filter(Boolean);
   return (
     <article className="course" id={course.id} aria-labelledby={`${course.id}-title`}>
       <div className="course-head reveal">
@@ -23,7 +26,7 @@ function Course({ course }) {
           <div className="entry-links">{course.links.map((l) => <ExternalLink key={l.href} href={l.href}>{l.label}</ExternalLink>)}</div>
         )}
       </div>
-      {CaseStudy && <CaseStudy />}
+      {studies.length > 0 && <div className="case-list">{studies.map((CaseStudy, i) => <CaseStudy key={i} />)}</div>}
       {course.finalProject && (
         <div className="course-projects">
           {[course.finalProject].map((id) => {

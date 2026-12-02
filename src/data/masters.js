@@ -1,6 +1,6 @@
 // The Master's Program page. Each class is one entry in `courses`, newest first.
 // To add a class, copy the template at the bottom of this file into the list and fill it in.
-// `caseStudy` is optional: set it to "ecotein" (or another case study you add) to show a full project write-up.
+// `caseStudy` is optional: set it to "ecotein", "greenroom" or "understudy" (or a list of them) to show full project write-ups.
 
 export const program = {
   degree: "M.S. Integrated Design, Business, and Technology",
@@ -55,8 +55,7 @@ export const courses = [
     term: "Fall 2026",
     summary:
       "A semester working in a five-person product team to take a product from a blank page to an investor pitch: problem research, value proposition, go-to-market, market sizing, competitive analysis and a five-year pro forma.",
-    caseStudy: "ecotein",
-    finalProject: "greenroom",
+    caseStudy: ["ecotein", "greenroom"],
   },
   {
     id: "idsn-538",
@@ -64,7 +63,7 @@ export const courses = [
     name: "Extended Reality Technologies",
     term: "Fall 2026",
     summary: "Working with XR wearables and the principles of UX and UI design for extended reality.",
-    finalProject: "understudy",
+    caseStudy: "understudy",
   },
 ];
 

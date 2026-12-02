@@ -212,7 +212,7 @@ function Projects() {
     <Layout current="projects">
       <div className="wrap page-intro">
         <h1 className="page-title reveal">Projects</h1>
-        <p className="lede reveal">Things I've built at USC, at Tufts and on my own, newest first in each.</p>
+        <p className="lede reveal">Things I've built at USC, at Tufts, and on my own, newest first in each.</p>
       </div>
 
       <div className="wrap">
