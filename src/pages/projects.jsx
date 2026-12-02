@@ -202,7 +202,8 @@ function Projects() {
     requestAnimationFrame(() => {
       const el = document.getElementById(id);
       if (!el) return;
-      el.classList.add("is-target", "in");
+      el.classList.add("is-target");
+      el.setAttribute("data-in", "");
       el.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
       history.replaceState(null, "", `#${id}`);
     });

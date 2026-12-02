@@ -11,7 +11,7 @@ function useHashTarget() {
     if (!el || el.classList.contains("skill")) return;
     // Case studies open and scroll themselves; a highlight box would clash with their colored bands.
     if (!el.closest(".ecotein")) el.classList.add("is-target");
-    el.classList.add("in");
+    el.setAttribute("data-in", "");
     requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
   }, []);
 }

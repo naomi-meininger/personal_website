@@ -710,19 +710,19 @@ html.reveal-ready .reveal {
     transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
 }
 
-html.reveal-ready .reveal:not(.in) {
+html.reveal-ready .reveal:not([data-in]) {
   opacity: 0;
   transform: translateY(18px);
 }
 
-html.reveal-ready .reveal-credit:not(.in) { transform: translateX(-22px); }
+html.reveal-ready .reveal-credit:not([data-in]) { transform: translateX(-22px); }
 
 html.reveal-ready .reveal-credit .leader {
   transform-origin: left;
   transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--reveal-delay, 0ms) + 180ms);
 }
 
-html.reveal-ready .reveal-credit:not(.in) .leader {
+html.reveal-ready .reveal-credit:not([data-in]) .leader {
   transform: translateY(-0.28em) scaleX(0);
 }
 
@@ -735,7 +735,7 @@ html.reveal-ready .poster.reveal {
     box-shadow 1.8s ease-out 0.35s;
 }
 
-html.reveal-ready .poster.reveal:not(.in) {
+html.reveal-ready .poster.reveal:not([data-in]) {
   opacity: 0.6;
   transform: scale(0.96);
   filter: brightness(0.15) saturate(0.3);
