@@ -36,7 +36,10 @@ export const projects = [
       "When a Broadway understudy or swing is put into a show, they can learn the lines alone, but learning the blocking takes a full put-in rehearsal with the cast, crew and stage. That's costly, swings cover many tracks with little stage time for each, and many first full runs happen live in front of a paying audience.",
       "Understudy is an AR rehearsal partner built in Spline, in first- and third-person views. Glowing gold marks show where to stand and when, a hologram scene partner says her line and holds the scene until you answer (or feeds you the line if you're stuck), a quick-change clock gives a five-second warning and fifteen seconds to change, and colliders warn CAREFUL and OUT OF BOUNDS at the edge of the play area.",
     ],
-    links: [{ label: "Open the Spline demo", href: "https://my.spline.design/mixamokatespecsgenericmrheadsetsittingstandingoptimize-GKu2mqqmZARtfAenFhdhfkTM/" }],
+    links: [
+      { label: "Open the Spline demo", href: "https://my.spline.design/mixamokatespecsgenericmrheadsetsittingstandingoptimize-GKu2mqqmZARtfAenFhdhfkTM/" },
+      { label: "Read the presentation (PDF)", href: "understudy-deck.pdf" },
+    ],
   },
   {
     id: "theatermax",
