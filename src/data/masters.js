@@ -15,32 +15,11 @@ export const termNotes = {
   "Spring 2027": "upcoming",
 };
 
-// The semester calendar at the top of each term. Dates are USC's academic calendar
-// (arr.usc.edu). A class's bar runs from `start` to `classesEnd` unless the class sets its own `dates`.
-// `kind` styles a key date: "range" (a span like finals) or "break" (no classes).
+// Dates for each term's column header, from USC's academic calendar (arr.usc.edu):
+// first day of classes to the last day of final exams.
 export const terms = {
-  "Fall 2026": {
-    start: "2026-08-24",
-    classesEnd: "2026-12-04",
-    end: "2026-12-16",
-    keyDates: [
-      { date: "2026-08-24", label: "Classes begin" },
-      { date: "2026-11-25", until: "2026-11-29", label: "Thanksgiving break", kind: "break" },
-      { date: "2026-12-04", label: "Last day of classes" },
-      { date: "2026-12-09", until: "2026-12-16", label: "Final exams", kind: "range" },
-    ],
-  },
-  "Spring 2027": {
-    start: "2027-01-11",
-    classesEnd: "2027-04-30",
-    end: "2027-05-12",
-    keyDates: [
-      { date: "2027-01-11", label: "Classes begin" },
-      { date: "2027-03-14", until: "2027-03-21", label: "Spring recess", kind: "break" },
-      { date: "2027-04-30", label: "Last day of classes" },
-      { date: "2027-05-05", until: "2027-05-12", label: "Final exams", kind: "range" },
-    ],
-  },
+  "Fall 2026": { start: "2026-08-24", end: "2026-12-16" },
+  "Spring 2027": { start: "2027-01-11", end: "2027-05-12" },
 };
 
 export const courses = [
@@ -107,10 +86,10 @@ export const courses = [
   {
     id: "idsn-xxx",              // used in the page link, e.g. masters.html#idsn-xxx
     code: "IDSN XXX",
-    short: "Short name",         // shown on the semester calendar bar
+    short: "Short name",         // shown on its block in the semester grid
     name: "Class name",
     term: "Spring 2027",
-    when: "Tuesdays",             // optional: when it meets, shown on its calendar tile
+    when: "Tuesdays",             // optional: when it meets, shown on its block
     dates: ["2027-02-04", "2027-02-08"],  // optional: for a class shorter than the semester
     summary: "One or two sentences on what the class covered.",
     highlights: ["Something you made or learned", "Another one"],   // optional

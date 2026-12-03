@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import mount from "../mount.jsx";
 import { projects } from "../data/projects.js";
 import ProjectMark from "../components/ProjectMark.jsx";
@@ -5,23 +6,18 @@ import Layout, { ExternalLink } from "../components/Layout.jsx";
 import Ecotein from "../components/Ecotein.jsx";
 import Greenroom from "../components/Greenroom.jsx";
 import Understudy from "../components/Understudy.jsx";
-import SemesterCalendar from "../components/SemesterCalendar.jsx";
 import { program, courses, termNotes, terms } from "../data/masters.js";
 
 // Full project write-ups a class can point to with `caseStudy`.
 const caseStudies = { ecotein: Ecotein, greenroom: Greenroom, understudy: Understudy };
 
-function Course({ course }) {
+function Course({ course, hidden }) {
   // `caseStudy` can be one id or a list of ids, shown in order.
   const studies = [course.caseStudy ?? []].flat().map((id) => caseStudies[id]).filter(Boolean);
   return (
-    <article className="course" id={course.id} aria-labelledby={`${course.id}-title`}>
+    <article className="course course-panel" id={course.id} aria-labelledby={`${course.id}-title`} hidden={hidden} role="tabpanel">
       <div className="course-head reveal">
-        <p className="course-tile" aria-label={`${course.code}${course.when ? `, ${course.when}` : ""}`}>
-          <span className="tile-top" aria-hidden="true">{course.code.split(" ")[0]}</span>
-          <span className="tile-num" aria-hidden="true">{course.code.split(" ").slice(1).join(" ")}</span>
-          <span className="tile-when" aria-hidden="true">{course.when ?? course.term}</span>
-        </p>
+        <p className="course-meta">{course.code} · {course.term}{course.when ? ` · ${course.when}` : ""}</p>
         <h3 id={`${course.id}-title`} className="course-title">{course.name}</h3>
         {course.summary && <p>{course.summary}</p>}
         {course.highlights?.length > 0 && (
@@ -58,18 +54,73 @@ function Course({ course }) {
   );
 }
 
-// Group classes by term, keeping the order they're listed in masters.js (newest first).
+// Group classes by term, oldest term first so the columns read left to right like a calendar.
 function byTerm(list) {
-  const terms = [];
+  const out = [];
   for (const c of list) {
-    let t = terms.find((x) => x.term === c.term);
-    if (!t) terms.push((t = { term: c.term, courses: [] }));
+    let t = out.find((x) => x.term === c.term);
+    if (!t) out.push((t = { term: c.term, courses: [] }));
     t.courses.push(c);
   }
-  return terms;
+  const key = (t) => terms[t.term]?.start ?? t.term;
+  return out.sort((a, b) => key(a).localeCompare(key(b)));
+}
+
+const fmt = (s) => new Date(`${s}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+const termStatus = (t) => {
+  const dates = terms[t];
+  if (!dates) return termNotes[t] ?? "";
+  const now = new Date(), start = new Date(`${dates.start}T00:00:00`), end = new Date(`${dates.end}T23:59:59`);
+  return now < start ? "Upcoming" : now > end ? "Done" : "Now";
+};
+
+// Which class to show: the one a link points to (its id, or anything inside it, like a case
+// study section), otherwise the first class of the term in progress.
+function initialCourse(grouped) {
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  if (courses.some((c) => c.id === id)) return id;
+  if (id.startsWith("gr-") || id === "greenroom") return courses.find((c) => [c.caseStudy].flat().includes("greenroom"))?.id;
+  if (id.startsWith("us-") || id === "understudy") return courses.find((c) => [c.caseStudy].flat().includes("understudy"))?.id;
+  if (id && !id.startsWith("term-")) {
+    const eco = courses.find((c) => [c.caseStudy].flat().includes("ecotein"));
+    if (eco) return eco.id;
+  }
+  const current = grouped.find((t) => termStatus(t.term) === "Now") ?? grouped[0];
+  return current.courses[0].id;
 }
 
 function Masters() {
+  const grouped = byTerm(courses);
+  const [selected, setSelected] = useState(() => initialCourse(grouped));
+
+  useEffect(() => {
+    const onHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (!id) return;
+      const next = initialCourse(grouped);
+      if (next) setSelected(next);
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  const pick = (id) => {
+    setSelected(id);
+    history.replaceState(null, "", `#${id}`);
+  };
+
+  const onKey = (e) => {
+    const order = grouped.flatMap((t) => t.courses.map((c) => c.id));
+    const i = order.indexOf(selected);
+    const go = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!go) return;
+    e.preventDefault();
+    const next = order[(i + go + order.length) % order.length];
+    pick(next);
+    document.getElementById(`tab-${next}`)?.focus();
+  };
+
   return (
     <Layout current="masters">
       <div className="wrap page-intro">
@@ -78,23 +129,44 @@ function Masters() {
         <p className="reveal">{program.intro}</p>
       </div>
 
-      {byTerm(courses).map((t) => {
-        const id = `term-${t.term.toLowerCase().replace(/\s+/g, "-")}`;
-        return (
-          <section key={t.term} className="term" aria-labelledby={id}>
-            <div className="wrap">
-              <div className="group-head reveal">
-                <h2 id={id}>{t.term}</h2>
-                <p>{t.courses.length} {t.courses.length === 1 ? "class" : "classes"}{termNotes[t.term] ? `, ${termNotes[t.term]}` : ""}</p>
-              </div>
-              {terms[t.term] && (
-                <SemesterCalendar term={t.term} info={terms[t.term]} courses={t.courses} shortName={(c) => c.short ?? c.name} />
-              )}
-              {t.courses.map((c) => <Course key={c.id} course={c} />)}
-            </div>
-          </section>
-        );
-      })}
+      <div className="wrap">
+        <div className="planner reveal" role="tablist" aria-label="Classes by semester" aria-orientation="horizontal" onKeyDown={onKey}>
+          {grouped.map((t) => {
+            const status = termStatus(t.term);
+            const dates = terms[t.term];
+            return (
+              <section key={t.term} className={`planner-term term-${status.toLowerCase()}`} aria-label={t.term} role="presentation">
+                <header className="planner-head">
+                  <h2>{t.term}</h2>
+                  {status && <span className="planner-status">{status}</span>}
+                  {dates && <p>{fmt(dates.start)} – {fmt(dates.end)}</p>}
+                </header>
+                <div className="planner-blocks" role="presentation">
+                  {t.courses.map((c) => {
+                    const studies = [c.caseStudy ?? []].flat();
+                    const on = c.id === selected;
+                    return (
+                      <button key={c.id} id={`tab-${c.id}`} type="button" role="tab" aria-selected={on} aria-controls={c.id}
+                        tabIndex={on ? 0 : -1} className={`planner-block${on ? " is-on" : ""}`} onClick={() => pick(c.id)}>
+                        <span className="planner-code">{c.code}</span>
+                        <span className="planner-name">{c.short ?? c.name}</span>
+                        <span className="planner-foot">
+                          {c.when && <span className="planner-when">{c.when}</span>}
+                          {studies.length > 0 && (
+                            <span className="planner-marks" aria-hidden="true">{studies.map((id) => <ProjectMark key={id} id={id} />)}</span>
+                          )}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+
+        {courses.map((c) => <Course key={c.id} course={c} hidden={c.id !== selected} />)}
+      </div>
     </Layout>
   );
 }
