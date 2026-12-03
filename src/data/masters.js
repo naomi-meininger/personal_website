@@ -67,7 +67,7 @@ export const courses = [
     name: "Special Topics: Product Management for Challenge-Based Innovation",
     term: "Fall 2026",
     summary:
-      "A semester working in a five-person product team to take a product from a blank page to an investor pitch: problem research, value proposition, go-to-market, market sizing, competitive analysis and a five-year pro forma.",
+      "Two startup pitches, each taken from a blank page to investors with a product team: Ecotein, the semester project, and greenroom, the final project. Each one meant problem research, customer personas, a value proposition, go-to-market, market sizing, competitive analysis, pricing, and a five-year pro forma.",
     caseStudy: ["ecotein", "greenroom"],
   },
   {
