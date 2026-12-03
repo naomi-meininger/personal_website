@@ -76,7 +76,6 @@ export const courses = [
     short: "Extended Reality",
     name: "Extended Reality Technologies",
     term: "Fall 2026",
-    when: "Tuesdays",
     summary: "Working with XR wearables and the principles of UX and UI design for extended reality.",
     caseStudy: "understudy",
   },
