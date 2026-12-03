@@ -5,7 +5,8 @@ import Layout, { ExternalLink } from "../components/Layout.jsx";
 import Ecotein from "../components/Ecotein.jsx";
 import Greenroom from "../components/Greenroom.jsx";
 import Understudy from "../components/Understudy.jsx";
-import { program, courses, termNotes } from "../data/masters.js";
+import SemesterCalendar from "../components/SemesterCalendar.jsx";
+import { program, courses, termNotes, terms } from "../data/masters.js";
 
 // Full project write-ups a class can point to with `caseStudy`.
 const caseStudies = { ecotein: Ecotein, greenroom: Greenroom, understudy: Understudy };
@@ -16,7 +17,11 @@ function Course({ course }) {
   return (
     <article className="course" id={course.id} aria-labelledby={`${course.id}-title`}>
       <div className="course-head reveal">
-        <p className="course-meta">{course.code}</p>
+        <p className="course-tile" aria-label={`${course.code}${course.when ? `, ${course.when}` : ""}`}>
+          <span className="tile-top" aria-hidden="true">{course.code.split(" ")[0]}</span>
+          <span className="tile-num" aria-hidden="true">{course.code.split(" ").slice(1).join(" ")}</span>
+          <span className="tile-when" aria-hidden="true">{course.when ?? course.term}</span>
+        </p>
         <h3 id={`${course.id}-title`} className="course-title">{course.name}</h3>
         {course.summary && <p>{course.summary}</p>}
         {course.highlights?.length > 0 && (
@@ -82,6 +87,9 @@ function Masters() {
                 <h2 id={id}>{t.term}</h2>
                 <p>{t.courses.length} {t.courses.length === 1 ? "class" : "classes"}{termNotes[t.term] ? `, ${termNotes[t.term]}` : ""}</p>
               </div>
+              {terms[t.term] && (
+                <SemesterCalendar term={t.term} info={terms[t.term]} courses={t.courses} shortName={(c) => c.short ?? c.name} />
+              )}
               {t.courses.map((c) => <Course key={c.id} course={c} />)}
             </div>
           </section>

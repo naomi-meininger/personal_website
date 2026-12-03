@@ -15,10 +15,39 @@ export const termNotes = {
   "Spring 2027": "upcoming",
 };
 
+// The semester calendar at the top of each term. Dates are USC's academic calendar
+// (arr.usc.edu). A class's bar runs from `start` to `classesEnd` unless the class sets its own `dates`.
+// `kind` styles a key date: "range" (a span like finals) or "break" (no classes).
+export const terms = {
+  "Fall 2026": {
+    start: "2026-08-24",
+    classesEnd: "2026-12-04",
+    end: "2026-12-16",
+    keyDates: [
+      { date: "2026-08-24", label: "Classes begin" },
+      { date: "2026-11-25", until: "2026-11-29", label: "Thanksgiving break", kind: "break" },
+      { date: "2026-12-04", label: "Last day of classes" },
+      { date: "2026-12-09", until: "2026-12-16", label: "Final exams", kind: "range" },
+    ],
+  },
+  "Spring 2027": {
+    start: "2027-01-11",
+    classesEnd: "2027-04-30",
+    end: "2027-05-12",
+    keyDates: [
+      { date: "2027-01-11", label: "Classes begin" },
+      { date: "2027-03-14", until: "2027-03-21", label: "Spring recess", kind: "break" },
+      { date: "2027-04-30", label: "Last day of classes" },
+      { date: "2027-05-05", until: "2027-05-12", label: "Final exams", kind: "range" },
+    ],
+  },
+};
+
 export const courses = [
   {
     id: "idsn-536",
     code: "IDSN 536",
+    short: "Networked Objects",
     name: "Designing Networked Objects: From IoT to Smart Environments",
     term: "Spring 2027",
     summary:
@@ -27,6 +56,7 @@ export const courses = [
   {
     id: "idsn-528",
     code: "IDSN 528",
+    short: "IP Law",
     name: "Using Intellectual Property Laws to Protect Your Products and Ideas",
     term: "Spring 2027",
     summary:
@@ -39,8 +69,11 @@ export const courses = [
   {
     id: "idsn-515",
     code: "IDSN 515",
+    short: "Residential",
     name: "Professional Practices Residential",
     term: "Spring 2027",
+    dates: ["2027-02-04", "2027-02-08"],
+    when: "Feb 4–8, on campus",
     summary:
       "A five-day residential on campus, February 4 to 8, 2027, with industry partner Fastport Honda. Working in interdisciplinary teams, we'll design solutions that combine physical products, AI and operational data to make transportation safer, smarter and more sustainable.",
     highlights: [
@@ -51,6 +84,7 @@ export const courses = [
   {
     id: "idsn-599",
     code: "IDSN 599",
+    short: "Product Management",
     name: "Special Topics: Product Management for Challenge-Based Innovation",
     term: "Fall 2026",
     summary:
@@ -60,8 +94,10 @@ export const courses = [
   {
     id: "idsn-538",
     code: "IDSN 538",
+    short: "Extended Reality",
     name: "Extended Reality Technologies",
     term: "Fall 2026",
+    when: "Tuesdays",
     summary: "Working with XR wearables and the principles of UX and UI design for extended reality.",
     caseStudy: "understudy",
   },
@@ -71,8 +107,11 @@ export const courses = [
   {
     id: "idsn-xxx",              // used in the page link, e.g. masters.html#idsn-xxx
     code: "IDSN XXX",
+    short: "Short name",         // shown on the semester calendar bar
     name: "Class name",
     term: "Spring 2027",
+    when: "Tuesdays",             // optional: when it meets, shown on its calendar tile
+    dates: ["2027-02-04", "2027-02-08"],  // optional: for a class shorter than the semester
     summary: "One or two sentences on what the class covered.",
     highlights: ["Something you made or learned", "Another one"],   // optional
     links: [{ label: "Final project (PDF)", href: "https://..." }],  // optional

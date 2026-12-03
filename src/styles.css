@@ -1008,6 +1008,14 @@ html.reveal-ready .poster.reveal:not([data-in]) {
 .course-head { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 40px; margin-bottom: 24px; }
 .course-head > * { grid-column: 2; }
 .course-meta { grid-column: 1; grid-row: 1 / span 3; color: var(--muted); font-style: italic; margin: 6px 0 0; }
+.course-tile {
+  grid-column: 1; grid-row: 1 / span 4; align-self: start; justify-self: start; margin: 4px 0 0 !important;
+  width: 128px; display: grid; text-align: center; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden;
+  background: var(--ground); box-shadow: 0 2px 0 var(--line);
+}
+.tile-top { background: var(--velvet); color: var(--ground); font-family: var(--display); font-weight: 700; letter-spacing: 0.18em; font-size: 0.85rem; padding: 4px 0; }
+.tile-num { font-family: var(--display); font-weight: 800; font-size: 2.6rem; line-height: 1; padding: 10px 0 2px; }
+.tile-when { color: var(--muted); font-style: italic; font-size: 0.9rem; padding: 0 6px 10px; }
 .course-title { font-weight: 800; font-size: 2.2rem; line-height: 1; margin-bottom: 10px; }
 .course-head p { margin: 0; }
 .course-highlights { margin: 12px 0 0; padding-left: 1.2em; max-width: 64ch; display: grid; gap: 6px; }
@@ -1538,7 +1546,7 @@ html.reveal-ready .poster.reveal:not([data-in]) {
 /* ---------- More case studies (greenroom, Understudy) ---------- */
 /* They reuse the Ecotein layout; each theme swaps the --eco-* colors. */
 .case-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.eco-mini .project-mark { width: 72px; height: 72px; margin: 0; border: 0; border-radius: 10px; }
+.eco-mini .project-mark { width: 100%; height: 100%; margin: 0; border: 0; border-radius: inherit; }
 .eco-mini .project-mark svg { width: 40px; height: 40px; }
 
 .case-greenroom {
@@ -1689,3 +1697,64 @@ html.reveal-ready .poster.reveal:not([data-in]) {
 .eco-night a.eco-button, .eco-blue a.eco-button { color: #0d0e15; }
 .gr-table thead th { vertical-align: bottom; }
 .st-warn { fill: #ff8a8a; }
+
+/* ---------- Semester calendar (Master's page) ---------- */
+.semcal { margin: 8px 0 12px; }
+.semcal-grid { border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--ground); }
+.semcal-months { display: flex; background: var(--ground-raised); border-bottom: 1.5px solid var(--line); }
+.semcal-months span { flex-basis: 0; padding: 8px 10px; font-family: var(--display); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.9rem; border-left: 1px solid var(--line); }
+.semcal-months span:first-child { border-left: 0; }
+.semcal-body {
+  position: relative; padding: 34px 0 46px;
+}
+.semcal-week { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); opacity: 0.7; }
+.semcal-band { position: absolute; top: 0; bottom: 0; background: var(--ground-raised); }
+.semcal-band.band-break { background: repeating-linear-gradient(135deg, var(--ground-raised) 0 6px, transparent 6px 12px); }
+.semcal-band.band-range { background: color-mix(in srgb, var(--brass) 22%, transparent); }
+.semcal-band.is-hot { outline: 2px solid var(--brass); }
+.semcal-today { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--velvet); z-index: 2; }
+.semcal-today span { position: absolute; top: 8px; left: 4px; background: var(--velvet); color: var(--ground); font-size: 0.75rem; font-weight: 700; padding: 1px 6px; border-radius: 99px; white-space: nowrap; }
+.semcal-rows { list-style: none; margin: 0; padding: 0; position: relative; z-index: 1; display: grid; gap: 8px; }
+.semcal-rows li { position: relative; height: 40px; }
+.semcal-bar {
+  position: absolute; top: 0; bottom: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px;
+  min-width: 132px; border-radius: 8px; background: var(--velvet); color: var(--ground); text-decoration: none; white-space: nowrap; overflow: hidden;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+}
+.semcal-bar:hover, .semcal-bar:focus-visible { filter: brightness(1.12); }
+.semcal-bar:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.semcal-bar.is-short { background: var(--brass); color: #16130f; min-width: max-content; }
+.semcal-code { font-family: var(--display); font-weight: 800; letter-spacing: 0.04em; }
+.semcal-name { opacity: 0.9; overflow: hidden; text-overflow: ellipsis; }
+.semcal-projects { display: flex; gap: 4px; margin-left: auto; }
+.semcal-projects .project-mark { width: 26px; height: 26px; margin: 0; border-radius: 6px; border-width: 1px; }
+.semcal-projects .project-mark svg { width: 15px; height: 15px; }
+.semcal-pins { position: absolute; left: 0; right: 0; bottom: 10px; height: 26px; z-index: 3; }
+.semcal-pin {
+  position: absolute; transform: translateX(-50%); width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  background: var(--ink); color: var(--ground); border: 2px solid var(--ground);
+}
+.semcal-pin.pin-break { background: var(--muted); }
+.semcal-pin.pin-range { background: var(--brass); color: #16130f; }
+.semcal-pin.is-static { position: static; transform: none; display: inline-grid; flex: none; }
+.has-hot .semcal-pin.is-hot { box-shadow: 0 0 0 3px var(--brass); }
+.semcal-key { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.95rem; }
+.semcal-key li { display: flex; align-items: center; gap: 8px; cursor: pointer; transition: opacity 0.15s; }
+.semcal.has-hot .semcal-key li.is-cold { opacity: 0.45; }
+.semcal-key-date { font-weight: 700; }
+@media (max-width: 860px) {
+  .course-head { grid-template-columns: minmax(0, 1fr); }
+  .course-head > * { grid-column: 1; }
+  .course-tile { grid-row: auto; display: flex; width: auto; align-items: center; gap: 10px; text-align: left; padding-right: 12px; margin: 0 0 10px !important; }
+  .tile-top { padding: 6px 10px; align-self: stretch; display: grid; place-items: center; }
+  .tile-num { font-size: 1.6rem; padding: 0; }
+  .tile-when { padding: 0; }
+}
+@media (max-width: 600px) {
+  .semcal-months span { padding: 6px 4px; font-size: 0.75rem; letter-spacing: 0.06em; text-align: center; }
+  .semcal-bar { min-width: 0; padding: 0 6px; gap: 4px; }
+  .semcal-name { display: none; }
+  .semcal-projects .project-mark { width: 20px; height: 20px; }
+  .semcal-projects .project-mark svg { width: 12px; height: 12px; }
+}
