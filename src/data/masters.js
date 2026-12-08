@@ -61,6 +61,16 @@ export const courses = [
     ],
   },
   {
+    id: "hti-lab",
+    code: "HTI Lab",
+    short: "Supervised Research",
+    name: "Human Technology Interaction Lab: Supervised Research",
+    term: "Spring 2027",
+    summary:
+      "I was selected for supervised research in USC's Human Technology Interaction (HTI) Lab, led by Professor Thanassis Rikakis, for 2 units in Spring 2027. I'll work with a lab advisor on a weekly research schedule and set outcomes, and join the full lab meetings during the semester.",
+    upcoming: "Research project coming soon",
+  },
+  {
     id: "idsn-599",
     code: "IDSN 599",
     short: "Product Management",
