@@ -72,7 +72,7 @@ export const courses = [
       "My research: quantitative and qualitative documentation and analysis of the Materials Science and Engineering for Product Innovation course.",
       "The results will be built into the Iovine and Young Academy's tool kit.",
     ],
-    advisor: { name: "Sreejesh Moolayadukkam", href: "https://www.linkedin.com/in/sreejesh-moolayadukkam-55620159/" },
+    advisor: { name: "Sreejesh Moolayadukkam" },
     upcoming: "Research starts January 2027",
   },
   {

@@ -48,7 +48,7 @@ function Course({ course, hidden }) {
         </div>
       )}
       {course.advisor && (
-        <p className="course-advisor">Advisor: <ExternalLink href={course.advisor.href}>{course.advisor.name}</ExternalLink></p>
+        <p className="course-advisor">Advisor: {course.advisor.name}</p>
       )}
       {course.upcoming && (
         <p className="course-upcoming"><span className="upcoming-dot" aria-hidden="true"></span>{course.upcoming}</p>
