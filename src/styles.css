@@ -1736,3 +1736,27 @@ html.reveal-ready .poster.reveal:not([data-in]) {
 }
 @media (prefers-reduced-motion: reduce) { .planner-block { transition: none; } .planner-block:hover { transform: none; } }
 .course-panel + .course-panel { border-top: 0; }
+
+/* Understudy: experience flow, palette, key moments */
+.us-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.us-flow li { display: grid; align-content: start; gap: 4px; padding: 14px; border: 1.5px solid var(--line); border-radius: 12px; }
+.us-flow .gr-step-num { width: 30px; height: 30px; margin: 0 0 4px; }
+.us-flow strong { font-family: var(--display); font-size: 1.25rem; line-height: 1.1; }
+.us-flow span { font-size: 0.95rem; }
+.us-reward { color: var(--eco-accent); font-style: italic; margin-top: 4px; }
+.us-palette { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.us-palette li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; align-items: center; }
+.us-swatch { grid-row: span 3; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); }
+.us-palette strong { font-family: var(--display); font-size: 1.1rem; line-height: 1.1; }
+.us-hex { font-family: ui-monospace, Menlo, monospace; font-size: 0.85rem; }
+.us-palette .muted { font-size: 0.9rem; }
+.us-moments { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px dashed var(--eco-accent); display: grid; gap: 22px; }
+.us-moments li { position: relative; display: grid; gap: 4px; }
+.us-moments li::before { content: ""; position: absolute; left: -30px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--eco-lime); border: 2px solid var(--eco-blue); }
+.us-when { color: var(--eco-accent); font-style: italic; }
+.us-moments strong { font-family: var(--display); font-size: 1.35rem; }
+@media (max-width: 860px) {
+  .us-flow { grid-template-columns: 1fr; }
+  .us-palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) { .us-palette { grid-template-columns: 1fr; } }

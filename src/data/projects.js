@@ -41,6 +41,7 @@ export const projects = [
       { label: "Read the case study", href: "masters.html#understudy", internal: true },
       { label: "Open the Spline demo", href: "https://my.spline.design/mixamokatespecsgenericmrheadsetsittingstandingoptimize-GKu2mqqmZARtfAenFhdhfkTM/" },
       { label: "Read the presentation (PDF)", href: "understudy-deck.pdf" },
+      { label: "Read my journal", href: "https://docs.google.com/document/d/1TufpZPZHJ5SsBEFlHdl_OHOM3mh15cSf1cw88w773IE/view" },
     ],
   },
   {

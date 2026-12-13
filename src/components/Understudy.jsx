@@ -2,7 +2,10 @@ import { ExternalLink } from "./Layout.jsx";
 import ProjectMark from "./ProjectMark.jsx";
 import { CaseFrame, Section, useHot } from "./CaseStudy.jsx";
 import { publicFile } from "../data/links.js";
-import { demo, deck, stats, statSource, terms, pains, painSource, features, throughline, challenges, team } from "../data/understudy.js";
+import {
+  demo, deck, stats, statSource, terms, pains, painSource, features, throughline, challenges, team,
+  journal, role, flow, device, decision, palette, moments, takeaways,
+} from "../data/understudy.js";
 
 const deckPdf = publicFile(deck);
 
@@ -55,7 +58,7 @@ function Product() {
   );
 }
 
-const innerIds = ["us-market", "us-problem", "us-product", "us-throughline", "us-challenges", "us-team"];
+const innerIds = ["us-role", "us-market", "us-problem", "us-product", "us-throughline", "us-design", "us-moments", "us-challenges", "us-takeaways", "us-team"];
 
 export default function Understudy() {
   return (
@@ -66,7 +69,7 @@ export default function Understudy() {
       mini={<ProjectMark id="understudy" />}
       kicker="Final project, with Yasmin Aref"
       title="Understudy: rehearse the put-in before you get there"
-      desc="An AR rehearsal partner built in Spline. The market, the problem, the product, a walkthrough, and what was hard."
+      desc="An AR rehearsal partner built in Spline. My role, the problem, the product, the design, how it came together, and my journal."
       innerIds={innerIds}
     >
       <header className="eco-hero">
@@ -82,6 +85,7 @@ export default function Understudy() {
             <div className="actions">
               <ExternalLink className="button eco-button" href={demo}>Open the Spline demo</ExternalLink>
               <ExternalLink className="text-link" href={deckPdf}>View the presentation (PDF)</ExternalLink>
+              <ExternalLink className="text-link" href={journal}>Read my journal</ExternalLink>
             </div>
           </div>
           <svg className="us-hero-marks" viewBox="0 0 300 200" aria-hidden="true">
@@ -94,6 +98,10 @@ export default function Understudy() {
           </svg>
         </div>
       </header>
+
+      <Section id="us-role" title="My role" tone="role">
+        <ul className="eco-list reveal">{role.map((r) => <li key={r.slice(0, 20)}>{r}</li>)}</ul>
+      </Section>
 
       <Section id="us-market" title="The market">
         <p className="eco-statement reveal">A record-setting industry, still rehearsing the analog way.</p>
@@ -138,10 +146,57 @@ export default function Understudy() {
         </ol>
       </Section>
 
+      <Section id="us-design" title="Designing the experience">
+        <p className="eco-statement reveal">In the full app, every stage ends in a reward, building to “put-in ready.”</p>
+        <ol className="us-flow reveal">
+          {flow.map((f, i) => (
+            <li key={f.title}>
+              <span className="gr-step-num">{i + 1}</span>
+              <strong>{f.title}</strong>
+              <span>{f.text}</span>
+              <span className="us-reward">★ {f.reward}</span>
+            </li>
+          ))}
+        </ol>
+        <h4 className="reveal">The device</h4>
+        <p className="reveal">{device}</p>
+        <h4 className="reveal">The hardest decision</h4>
+        <p className="reveal">{decision}</p>
+        <h4 className="reveal">The palette</h4>
+        <ul className="us-palette reveal">
+          {palette.map((c) => (
+            <li key={c.hex}>
+              <span className="us-swatch" style={{ background: c.hex }} aria-hidden="true"></span>
+              <strong>{c.name}</strong>
+              <span className="us-hex">{c.hex}</span>
+              <span className="muted">{c.use}</span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="us-moments" title="How it came together">
+        <ol className="us-moments reveal">
+          {moments.map((m) => (
+            <li key={m.when}>
+              <span className="us-when">{m.when}</span>
+              <strong>{m.title}</strong>
+              <span>{m.text}</span>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
       <Section id="us-challenges" title="What was hard">
         <ul className="eco-list reveal">{challenges.map((c) => <li key={c}>{c}</li>)}</ul>
         <p className="eco-statement reveal">Production should be the last step, not the first.</p>
         <p className="eco-note reveal">Today a swing's first full run is often in front of a paying audience. With Understudy, the put-in becomes a final check, not a first attempt.</p>
+      </Section>
+
+      <Section id="us-takeaways" title="What I take with me" tone="night">
+        <ul className="eco-list reveal">{takeaways.map((t) => <li key={t.slice(0, 20)}>{t}</li>)}</ul>
+        <p className="reveal"><ExternalLink className="button eco-button" href={journal}>Read my full journal</ExternalLink></p>
+        <p className="eco-note reveal">My personal journal for IDSN 538: background, research, design, build, key moments, and references.</p>
       </Section>
 
       <Section id="us-team" title="The team">
