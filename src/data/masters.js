@@ -69,9 +69,10 @@ export const courses = [
     summary:
       "Selected by the faculty leadership of USC's Human Technology Interaction (HTI) Lab, led by Professor Thanassis Rikakis, for a supervised research position (2 units, about 6 hours a week).",
     highlights: [
-      "My research, advised by Sreejesh Moolayadukkam: quantitative and qualitative documentation and analysis of the Materials Science and Engineering for Product Innovation course.",
+      "My research: quantitative and qualitative documentation and analysis of the Materials Science and Engineering for Product Innovation course.",
       "The results will be built into the Iovine and Young Academy's tool kit.",
     ],
+    advisor: { name: "Sreejesh Moolayadukkam", href: "https://www.linkedin.com/in/sreejesh-moolayadukkam-55620159/" },
     upcoming: "Research starts January 2027",
   },
   {
