@@ -19,11 +19,14 @@ function Home() {
               and graduated magna cum laude in 2024.
             </p>
             <p className="focus">
-              I love taking on challenges that everyday people benefit from. At Disney Streaming, the systems I build reach
-              real customers every day, and on my own I built TheaterMax so theatergoers can compare tickets across
-              sellers, fees included, instead of overpaying on resale. I'm especially drawn to where technology meets the
-              arts and entertainment, and to making messy, high-stakes work feel simple for the people doing it, from
-              booking agents pricing a tour to understudies rehearsing before they step on stage.
+              I love taking on challenges that benefit everyday people. At Disney Streaming, the systems I build reach
+              real customers every day, and on my own I built <a className="text-link" href="projects.html#theatermax">TheaterMax</a> so
+              theatergoers can compare tickets across sellers, fees included, instead of overpaying on resale. I'm
+              especially drawn to where technology meets the arts and entertainment, and to making messy, high-stakes work
+              feel simple for the people doing it. My two final projects at USC did just that:{" "}
+              <a className="text-link" href="masters.html#greenroom">greenroom</a> helps booking agents price a tour before
+              they commit, and <a className="text-link" href="masters.html#understudy">Understudy</a> lets understudies
+              rehearse a show before they step on stage.
             </p>
             <p className="muted">Outside of work I'm an avid musical theater fan, and in 2023 I directed my first show.</p>
             <div className="actions">
