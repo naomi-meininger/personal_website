@@ -1760,3 +1760,5 @@ html.reveal-ready .poster.reveal:not([data-in]) {
   .us-palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) { .us-palette { grid-template-columns: 1fr; } }
+
+.hero .focus { max-width: 52ch; }

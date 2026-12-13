@@ -18,6 +18,12 @@ function Home() {
               Business, and Technology. I studied computer science at Tufts, with minors in mathematics and theater,
               and graduated magna cum laude in 2024.
             </p>
+            <p className="focus">
+              I'm drawn to the places where technology meets the arts and entertainment, and especially to the people
+              working behind the scenes. My focus is building tools that make messy, high-stakes work feel simple:
+              helping theatergoers find the best ticket, booking agents price a tour before they commit, and understudies
+              rehearse a show before they ever step on stage.
+            </p>
             <p className="muted">Outside of work I'm an avid musical theater fan, and in 2023 I directed my first show.</p>
             <div className="actions">
               <ExternalLink className="button" href={links.resume}>Download résumé</ExternalLink>
