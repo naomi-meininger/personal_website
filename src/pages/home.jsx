@@ -38,8 +38,8 @@ function Home() {
           <p className="focus-statement reveal">
             I love taking on challenges that benefit everyday people. My work at Disney Streaming reaches real customers
             every day, and I built <a className="text-link" href="projects.html#theatermax">TheaterMax</a> so theatergoers
-            can compare tickets, fees included, instead of overpaying on resale. At USC, I've focused on the people behind
-            the scenes: <a className="text-link" href="masters.html#greenroom">greenroom</a> helps booking agents price a
+            can compare tickets, fees included, instead of overpaying on resale. At USC, I've designed for the people who
+            make live shows happen: <a className="text-link" href="masters.html#greenroom">greenroom</a> helps booking agents price a
             tour, and <a className="text-link" href="masters.html#understudy">Understudy</a> lets understudies rehearse
             before they step on stage.
           </p>
