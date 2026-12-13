@@ -1761,8 +1761,6 @@ html.reveal-ready .poster.reveal:not([data-in]) {
 }
 @media (max-width: 600px) { .us-palette { grid-template-columns: 1fr; } }
 
-/* The About intro: lede, focus statement and the theater line share one size and width. */
-.hero .lede, .hero .focus, .hero .lede ~ .muted { font-size: 1.2rem; line-height: 1.6; max-width: 40ch; }
-.hero .focus, .hero .lede ~ .muted { margin-top: 0; }
+.focus-statement { font-size: 1.3rem; line-height: 1.55; max-width: 44ch; margin: 0; }
 .course-advisor { margin: 4px 0 12px 280px; }
 @media (max-width: 860px) { .course-advisor { margin-left: 0; } }

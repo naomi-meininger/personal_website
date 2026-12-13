@@ -18,16 +18,6 @@ function Home() {
               Business, and Technology. I studied computer science at Tufts, with minors in mathematics and theater,
               and graduated magna cum laude in 2024.
             </p>
-            <p className="focus">
-              I love taking on challenges that benefit everyday people. At Disney Streaming, the systems I build reach
-              real customers every day, and on my own I built <a className="text-link" href="projects.html#theatermax">TheaterMax</a> so
-              theatergoers can compare tickets across sellers, fees included, instead of overpaying on resale. I'm
-              especially drawn to where technology meets the arts and entertainment, and to making messy, high-stakes work
-              feel simple for the people doing it. My two final projects at USC did just that:{" "}
-              <a className="text-link" href="masters.html#greenroom">greenroom</a> helps booking agents price a tour before
-              they commit, and <a className="text-link" href="masters.html#understudy">Understudy</a> lets understudies
-              rehearse a show before they step on stage.
-            </p>
             <p className="muted">Outside of work I'm an avid musical theater fan, and in 2023 I directed my first show.</p>
             <div className="actions">
               <ExternalLink className="button" href={links.resume}>Download résumé</ExternalLink>
@@ -39,6 +29,20 @@ function Home() {
           <figure className="arch reveal">
             <img src={portrait} alt="Portrait of Naomi Meininger in front of autumn leaves" width="880" height="1100" />
           </figure>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="focus">
+        <div className="wrap split">
+          <h2 id="focus" className="reveal">What drives me</h2>
+          <p className="focus-statement reveal">
+            I love taking on challenges that benefit everyday people. My work at Disney Streaming reaches real customers
+            every day, and I built <a className="text-link" href="projects.html#theatermax">TheaterMax</a> so theatergoers
+            can compare tickets, fees included, instead of overpaying on resale. At USC, I've focused on the people behind
+            the scenes: <a className="text-link" href="masters.html#greenroom">greenroom</a> helps booking agents price a
+            tour, and <a className="text-link" href="masters.html#understudy">Understudy</a> lets understudies rehearse
+            before they step on stage.
+          </p>
         </div>
       </section>
 
