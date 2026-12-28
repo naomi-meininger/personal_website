@@ -9,19 +9,19 @@ export const diary = {
 
 export const showsSeen = {
   year: 2026,
-  count: 38,
+  count: 40,
   asOf: "December 2026",
   // The most recent show, shown under the game. `image` is either a full URL (like the show's poster on
   // Broadway.com, credited with imageCredit) or a photo of your own in public/shows/, e.g. "shows/fantasticks.jpg".
   // If the image can't load, the card shows a ticket with the title instead.
   latest: {
-    title: "860",
-    where: "Imperial Theatre, Broadway",
+    title: "Galileo",
+    where: "Shubert Theatre, Broadway",
     when: "December 2026",
-    url: "https://www.broadway.com/shows/860/",
-    image: "https://imaging.broadway.com/images/poster-178275/w178/140125-17.jpg",
-    imageAlt: "Poster for 860, Billy Crystal's solo show on Broadway",
-    imageCredit: { label: "Poster: Broadway.com", href: "https://www.broadway.com/shows/860/" },
+    url: "https://www.broadway.com/shows/galileo/",
+    image: "https://imaging.broadway.com/images/poster-178275/w178/141008-5.jpg",
+    imageAlt: "Poster for Galileo, the new musical on Broadway",
+    imageCredit: { label: "Poster: Broadway.com", href: "https://www.broadway.com/shows/galileo/" },
   },
 };
 
